@@ -1,6 +1,7 @@
 import sequelize from './config/database';
 import { User, Role, Menu } from './models';
 import bcrypt from 'bcryptjs';
+import { ROLE_ADMIN, ROLE_USER } from './constants/roles';
 
 async function seed() {
   try {
@@ -8,8 +9,8 @@ async function seed() {
     await sequelize.sync({ alter: true });
     console.log('Database synced (alter: true)');
 
-    const adminRole = await Role.create({ name: 'Admin', code: 'ADMIN' });
-    const userRole = await Role.create({ name: 'User', code: 'USER' });
+    const adminRole = await Role.create({ name: 'Admin', code: ROLE_ADMIN });
+    const userRole = await Role.create({ name: 'User', code: ROLE_USER });
     console.log('Roles created');
 
     const passwordHash = await bcrypt.hash('password123', 10);

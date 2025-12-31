@@ -140,11 +140,11 @@ Berikut adalah daftar ringkas endpoint utama yang tersedia:
 Berikut adalah struktur tabel utama dalam database:
 
 **Tabel Utama:**
-1.  **Users**: (`id`, `username`, `name`, `password`, `email`)
-2.  **Roles**: (`id`, `name`, `code`)
-3.  **Menus**: (`id`, `name`, `url`, `parent_id`)
-4.  **UserRoles**: Junction table (User <-> Role)
-5.  **RoleMenus**: Junction table (Role <-> Menu)
+1.  **users**: (`id`, `username`, `name`, `password`, `email`, `created_at`, `updated_at`)
+2.  **roles**: (`id`, `name`, `code`, `created_at`, `updated_at`)
+3.  **menus**: (`id`, `name`, `url`, `parent_id`, `created_at`, `updated_at`)
+4.  **user_roles**: Junction table (User <-> Role)
+5.  **role_menus**: Junction table (Role <-> Menu)
 
 ---
 

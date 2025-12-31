@@ -27,8 +27,8 @@ export const login = async (req: Request, res: Response) => {
       return;
     }
 
-    // Map to string names
-    const roles = user.Roles ? user.Roles.map(r => r.name) : [];
+    // Map to string codes using the 'code' field
+    const roles = user.Roles ? user.Roles.map(r => r.code) : [];
 
     const payload: UserPayload = { id: user.id, username: user.username, roles };
 
@@ -48,14 +48,15 @@ export const login = async (req: Request, res: Response) => {
 };
 
 export const selectRole = async (req: AuthenticatedRequest, res: Response) => {
-  const { roleName } = req.body;
+  const { roleCode } = req.body;
 
   if (!req.user) {
     ApiResponse.error(res, 'Unauthorized', 401);
     return;
   }
 
-  if (!req.user.roles.includes(roleName)) {
+  // Check against codes
+  if (!req.user.roles.includes(roleCode)) {
     ApiResponse.error(res, 'User does not have access to this role', 403);
     return;
   }
@@ -64,10 +65,10 @@ export const selectRole = async (req: AuthenticatedRequest, res: Response) => {
     id: req.user.id,
     username: req.user.username,
     roles: req.user.roles,
-    activeRole: roleName
+    activeRole: roleCode
   };
 
   const token = jwt.sign(payload, process.env.JWT_SECRET as string, { expiresIn: '1h' });
 
-  ApiResponse.success(res, { token, activeRole: roleName }, 'Role selected successfully');
+  ApiResponse.success(res, { token, activeRole: roleCode }, 'Role selected successfully');
 };

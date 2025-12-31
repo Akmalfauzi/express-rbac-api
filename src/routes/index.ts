@@ -16,6 +16,7 @@ import {
   createUserSchema,
   updateUserSchema,
 } from '../schemas/validation.schemas';
+import { ROLE_ADMIN } from '../constants/roles';
 
 const router = Router();
 
@@ -78,9 +79,9 @@ router.post('/auth/login', validate(safeLoginSchema), authController.login);
  *           schema:
  *             type: object
  *             required:
- *               - roleName
+ *               - roleCode
  *             properties:
- *               roleName:
+ *               roleCode:
  *                 type: string
  *     responses:
  *       200:
@@ -200,9 +201,9 @@ router.get('/menus', authenticateToken, menuController.getMenus);
  */
 router.get('/menus/:id', authenticateToken, menuController.getMenuById);
 // Only Admin can manage Menus
-router.post('/menus', authenticateToken, authorizeRole(['Admin']), validate(createMenuSchema), menuController.createMenu);
-router.put('/menus/:id', authenticateToken, authorizeRole(['Admin']), validate(updateMenuSchema), menuController.updateMenu);
-router.delete('/menus/:id', authenticateToken, authorizeRole(['Admin']), menuController.deleteMenu);
+router.post('/menus', authenticateToken, authorizeRole([ROLE_ADMIN]), validate(createMenuSchema), menuController.createMenu);
+router.put('/menus/:id', authenticateToken, authorizeRole([ROLE_ADMIN]), validate(updateMenuSchema), menuController.updateMenu);
+router.delete('/menus/:id', authenticateToken, authorizeRole([ROLE_ADMIN]), menuController.deleteMenu);
 
 // Role Routes - Admin Only
 // Role Routes - Admin Only
@@ -232,7 +233,7 @@ router.delete('/menus/:id', authenticateToken, authorizeRole(['Admin']), menuCon
  *       201:
  *         description: Role created
  */
-router.get('/roles', authenticateToken, authorizeRole(['Admin']), roleController.getRoles);
+router.get('/roles', authenticateToken, authorizeRole([ROLE_ADMIN]), roleController.getRoles);
 /**
  * @swagger
  * /roles/{id}:
@@ -289,10 +290,10 @@ router.get('/roles', authenticateToken, authorizeRole(['Admin']), roleController
  *       200:
  *         description: Role deleted
  */
-router.get('/roles/:id', authenticateToken, authorizeRole(['Admin']), roleController.getRoleById);
-router.post('/roles', authenticateToken, authorizeRole(['Admin']), validate(createRoleSchema), roleController.createRole);
-router.put('/roles/:id', authenticateToken, authorizeRole(['Admin']), validate(updateRoleSchema), roleController.updateRole);
-router.delete('/roles/:id', authenticateToken, authorizeRole(['Admin']), roleController.deleteRole);
+router.get('/roles/:id', authenticateToken, authorizeRole([ROLE_ADMIN]), roleController.getRoleById);
+router.post('/roles', authenticateToken, authorizeRole([ROLE_ADMIN]), validate(createRoleSchema), roleController.createRole);
+router.put('/roles/:id', authenticateToken, authorizeRole([ROLE_ADMIN]), validate(updateRoleSchema), roleController.updateRole);
+router.delete('/roles/:id', authenticateToken, authorizeRole([ROLE_ADMIN]), roleController.deleteRole);
 
 // User Routes - Admin Only
 // User Routes - Admin Only
@@ -322,7 +323,7 @@ router.delete('/roles/:id', authenticateToken, authorizeRole(['Admin']), roleCon
  *       201:
  *         description: User created
  */
-router.get('/users', authenticateToken, authorizeRole(['Admin']), userController.getUsers);
+router.get('/users', authenticateToken, authorizeRole([ROLE_ADMIN]), userController.getUsers);
 /**
  * @swagger
  * /users/{id}:
@@ -379,10 +380,10 @@ router.get('/users', authenticateToken, authorizeRole(['Admin']), userController
  *       200:
  *         description: User deleted
  */
-router.get('/users/:id', authenticateToken, authorizeRole(['Admin']), userController.getUserById);
-router.post('/users', authenticateToken, authorizeRole(['Admin']), validate(createUserSchema), userController.createUser);
-router.put('/users/:id', authenticateToken, authorizeRole(['Admin']), validate(updateUserSchema), userController.updateUser);
-router.delete('/users/:id', authenticateToken, authorizeRole(['Admin']), userController.deleteUser);
+router.get('/users/:id', authenticateToken, authorizeRole([ROLE_ADMIN]), userController.getUserById);
+router.post('/users', authenticateToken, authorizeRole([ROLE_ADMIN]), validate(createUserSchema), userController.createUser);
+router.put('/users/:id', authenticateToken, authorizeRole([ROLE_ADMIN]), validate(updateUserSchema), userController.updateUser);
+router.delete('/users/:id', authenticateToken, authorizeRole([ROLE_ADMIN]), userController.deleteUser);
 
 
 export default router;

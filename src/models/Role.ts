@@ -36,7 +36,7 @@ Role.init(
   },
   {
     sequelize,
-    tableName: 'Roles',
+    tableName: 'roles',
   }
 );
 

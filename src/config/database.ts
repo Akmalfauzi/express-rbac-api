@@ -12,6 +12,11 @@ const sequelize = new Sequelize(
     dialect: 'postgres',
     port: parseInt(process.env.DB_PORT || '5432'),
     logging: false,
+    define: {
+      underscored: true,
+      createdAt: 'created_at',
+      updatedAt: 'updated_at',
+    },
   }
 );
 

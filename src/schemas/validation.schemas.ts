@@ -10,7 +10,7 @@ export const safeLoginSchema = z.object({
 
 export const selectRoleSchema = z.object({
   body: z.object({
-    roleName: z.string().min(1, 'Role Name is required'),
+    roleCode: z.string().min(1, 'Role Code is required'),
   }),
 });
 

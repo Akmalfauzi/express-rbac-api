@@ -37,7 +37,7 @@ Menu.init(
   },
   {
     sequelize,
-    tableName: 'Menus',
+    tableName: 'menus',
   }
 );
 
