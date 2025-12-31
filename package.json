@@ -1,5 +1,5 @@
 {
-  "name": "backend-test-typescript",
+  "name": "express-rbac-api",
   "version": "1.0.0",
   "description": "Backend Developer Test - Juni 2025 (TypeScript)",
   "main": "src/server.ts",

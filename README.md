@@ -50,8 +50,8 @@ Ikuti langkah-langkah berikut untuk menjalankan proyek di komputer lokal Anda:
 
 ### 2. Clone Repository
 ```bash
-git clone <repository_url>
-cd backend-test-typescript
+git clone https://github.com/Akmalfauzi/express-rbac-api.git
+cd express-rbac-api
 ```
 
 ### 3. Instalasi Dependensi
@@ -165,4 +165,4 @@ Struktur menu yang dihasilkan sesuai dengan instruksi soal (Menu 1, Menu 2.2.2.1
 
 Desain antarmuka (UI/UX) aplikasi ini dapat dilihat pada tautan berikut:
 
-[Masukan Link Wireframe/Mockup Di Sini]
+[Lihat Wireframe di Google Drive](https://drive.google.com/file/d/18b9N4_X3qD70I_6L2RyEfvc3qHgP2Z2I/view?usp=sharing)
