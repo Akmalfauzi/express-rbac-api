@@ -104,6 +104,20 @@ router.post('/auth/login', validate(safeLoginSchema), authController.login);
  */
 router.post('/auth/select-role', authenticateToken, validate(selectRoleSchema), authController.selectRole);
 
+/**
+ * @swagger
+ * /auth/logout:
+ *   post:
+ *     summary: Logout user
+ *     tags: [Auth]
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       200:
+ *         description: Logout successful
+ */
+router.post('/auth/logout', authenticateToken, authController.logout);
+
 // Protected routes
 // Menu Routes
 // Menu Routes

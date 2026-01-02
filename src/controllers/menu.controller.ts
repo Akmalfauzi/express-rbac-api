@@ -30,20 +30,20 @@ function buildHierarchy(menus: Menu[], parentId: number | null = null): MenuNode
 }
 
 export const getMenus = async (req: AuthenticatedRequest, res: Response) => {
-  const roleName = req.user?.activeRole || req.query.role as string;
+  const roleCode = req.user?.activeRole || req.query.role as string;
 
-  if (!roleName) {
+  if (!roleCode) {
     ApiResponse.error(res, 'Active role not found. Please select a role or provide role query param.', 400);
     return;
   }
 
-  if (!req.user?.roles.includes(roleName)) {
+  if (!req.user?.roles.includes(roleCode)) {
     ApiResponse.error(res, 'User does not have this role', 403);
     return;
   }
 
   try {
-    const role = await Role.findOne({ where: { name: roleName } });
+    const role = await Role.findOne({ where: { code: roleCode } });
     if (!role) {
       ApiResponse.error(res, 'Role not found', 404);
       return;

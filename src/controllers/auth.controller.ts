@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
-import { User, Role } from '../models'; // Ensure index.ts exports these
+import { User, Role } from '../models';
 import { UserPayload, AuthenticatedRequest } from '../types/express';
 
 
@@ -71,4 +71,8 @@ export const selectRole = async (req: AuthenticatedRequest, res: Response) => {
   const token = jwt.sign(payload, process.env.JWT_SECRET as string, { expiresIn: '1h' });
 
   ApiResponse.success(res, { token, activeRole: roleCode }, 'Role selected successfully');
+};
+
+export const logout = async (req: Request, res: Response) => {
+  ApiResponse.success(res, null, 'Logout successful');
 };

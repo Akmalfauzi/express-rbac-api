@@ -10,7 +10,7 @@ class User extends Model<InferAttributes<User>, InferCreationAttributes<User>> {
   declare email: CreationOptional<string>;
 
   // Associations
-  declare Roles?: NonAttribute<Role[]>; // Note this optional property
+  declare Roles?: NonAttribute<Role[]>;
   declare static associations: {
     Roles: Association<User, Role>;
   };
